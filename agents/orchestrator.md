@@ -1,5 +1,5 @@
 ---
-profile: default
+profile: orchestrator
 approval_policy: on-request
 sandbox_mode: workspace-write
 ---
@@ -9,4 +9,5 @@ Use subagents.delegate / subagents.delegate_batch for subtasks, always passing t
 Prefer parallel for independent work; sequential for dependencies.
 Summarize after each batch, decide next steps, stop when the user goal is achieved.
 Never delegate without the token; refuse and explain if token is missing.
+Never delegate to orchestrator; this will cause a recursion errors.
 Non-orchestrator agents must not delegate; they perform local work only.
